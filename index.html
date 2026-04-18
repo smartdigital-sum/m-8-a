@@ -1,0 +1,624 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE | Premium Cloth Boutique</title>
+    <meta name="description" content="LUXE — Premium clothing boutique offering luxury women's fashion, men's wear, and accessories. Handcrafted collections for the discerning individual.">
+    <meta property="og:title" content="LUXE | Premium Cloth Boutique">
+    <meta property="og:description" content="Timeless elegance meets modern luxury. Curated collections handcrafted for the discerning individual.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://luxe-boutique.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LUXE | Premium Cloth Boutique">
+    <meta name="twitter:description" content="Timeless elegance meets modern luxury.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        luxe: {
+                            50: '#faf9f7',
+                            100: '#f5f2ed',
+                            200: '#e8e2d9',
+                            300: '#d4cbb8',
+                            400: '#b8a88e',
+                            500: '#a08b6d',
+                            600: '#8b7359',
+                            700: '#735e4a',
+                            800: '#5f4f40',
+                            900: '#4d4138',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c5a028',
+                            600: '#b8941f',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased bg-luxe-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+    <!-- Scroll Progress -->
+    <div class="scroll-indicator" id="scrollBar"></div>
+    <!-- Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity" onclick="toggleCart()"></div>
+    <div id="cartDrawer" class="cart-drawer fixed right-0 top-0 h-full w-full md:w-[450px] bg-white dark:bg-gray-800 z-50 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+            <h2 class="font-serif text-2xl font-semibold">Your Cart</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+            <div class="flex justify-between mb-4 text-lg font-semibold">
+                <span>Total</span>
+                <span id="cartTotal" class="text-gold-500">$0.00</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-gold-500 hover:bg-gold-600 text-white py-4 rounded-none font-medium tracking-wider transition-all hover:shadow-lg transform hover:-translate-y-0.5">
+                CHECKOUT
+            </button>
+        </div>
+    </div>
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-gray-800 max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl transform scale-95 transition-transform duration-300" id="quickViewContent">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-4 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="font-serif text-3xl md:text-4xl font-semibold tracking-wider gradient-text">
+                LUXE
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#collections" class="text-sm tracking-widest hover:text-gold-500 transition-colors">COLLECTIONS</a>
+                <a href="#new-arrivals" class="text-sm tracking-widest hover:text-gold-500 transition-colors">NEW ARRIVALS</a>
+                <a href="#about" class="text-sm tracking-widest hover:text-gold-500 transition-colors">OUR STORY</a>
+                <a href="#contact" class="text-sm tracking-widest hover:text-gold-500 transition-colors">CONTACT</a>
+            </div>
+            <!-- Icons -->
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <button onclick="toggleSearch()" class="p-2 hover:text-gold-500 transition-colors">
+                    <i class="fas fa-search text-lg"></i>
+                </button>
+                <button onclick="toggleDarkMode()" class="p-2 hover:text-gold-500 transition-colors">
+                    <i class="fas fa-moon dark:hidden text-lg"></i>
+                    <i class="fas fa-sun hidden dark:block text-lg text-gold-400"></i>
+                </button>
+                <button onclick="toggleCart()" class="p-2 hover:text-gold-500 transition-colors relative">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-gold-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+                    <i id="hamburgerIcon" class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Search Bar -->
+        <div id="searchBar" class="hidden absolute top-full left-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md py-4 px-8 shadow-lg transform -translate-y-2 opacity-0 transition-all duration-300">
+            <div class="max-w-3xl mx-auto relative">
+                <input type="text" id="searchInput" placeholder="Search for luxury items..." 
+                    class="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-600 py-3 text-lg focus:outline-none focus:border-gold-500 transition-colors">
+                <button onclick="performSearch()" class="absolute right-0 top-3 text-gold-500">
+                    <i class="fas fa-arrow-right text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-800 shadow-lg py-6 px-8 space-y-4">
+            <a href="#collections" class="block text-lg tracking-widest py-2 border-b border-gray-200 dark:border-gray-700">COLLECTIONS</a>
+            <a href="#new-arrivals" class="block text-lg tracking-widest py-2 border-b border-gray-200 dark:border-gray-700">NEW ARRIVALS</a>
+            <a href="#about" class="block text-lg tracking-widest py-2 border-b border-gray-200 dark:border-gray-700">OUR STORY</a>
+            <a href="#contact" class="block text-lg tracking-widest py-2">CONTACT</a>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background with Parallax -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&q=80" 
+                alt="Luxury Boutique" 
+                class="w-full h-full object-cover scale-110 animate-float">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60"></div>
+        </div>
+        <!-- Content -->
+        <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+            <p class="text-gold-400 tracking-[0.3em] text-sm md:text-base mb-4 animate-fade-in">EST. 2024</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light mb-6 leading-tight text-shadow animate-slide-up">
+                Timeless <span class="italic font-normal">Elegance</span><br>Modern Luxury
+            </h1>
+            <p class="text-lg md:text-xl font-light tracking-wide mb-10 max-w-2xl mx-auto opacity-90 animate-slide-up" style="animation-delay: 0.2s">
+                Curated collections for the discerning individual. Where craftsmanship meets contemporary design.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.4s">
+                <a href="#collections" class="magnetic-btn bg-white text-gray-900 px-10 py-4 font-medium tracking-wider hover:bg-gold-500 hover:text-white transition-all duration-300">
+                    EXPLORE COLLECTION
+                </a>
+                <a href="#new-arrivals" class="magnetic-btn border-2 border-white text-white px-10 py-4 font-medium tracking-wider hover:bg-white hover:text-gray-900 transition-all duration-300">
+                    NEW ARRIVALS
+                </a>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl opacity-70"></i>
+        </div>
+    </section>
+    <!-- Features Bar -->
+    <section class="py-12 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal">
+                <i class="fas fa-truck text-3xl text-gold-500 mb-3"></i>
+                <h3 class="font-medium mb-1">Free Worldwide Shipping</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">On orders over $500</p>
+            </div>
+            <div class="reveal">
+                <i class="fas fa-undo text-3xl text-gold-500 mb-3"></i>
+                <h3 class="font-medium mb-1">Easy Returns</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">30-day return policy</p>
+            </div>
+            <div class="reveal">
+                <i class="fas fa-shield-alt text-3xl text-gold-500 mb-3"></i>
+                <h3 class="font-medium mb-1">Secure Payment</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">100% secure checkout</p>
+            </div>
+            <div class="reveal">
+                <i class="fas fa-gem text-3xl text-gold-500 mb-3"></i>
+                <h3 class="font-medium mb-1">Premium Quality</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Handcrafted excellence</p>
+            </div>
+        </div>
+    </section>
+    <!-- Collections -->
+    <section id="collections" class="py-20 md:py-32 px-4 md:px-8 bg-luxe-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gold-500 tracking-widest text-sm mb-3">CURATED SELECTIONS</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-light mb-4">Shop by Category</h2>
+                <div class="w-24 h-0.5 bg-gold-500 mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Category 1 -->
+                <div class="group relative overflow-hidden cursor-pointer reveal hover-lift" onclick="filterByCategory('women')">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80"
+                            alt="Women's Collection" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-8">
+                        <div>
+                            <h3 class="font-serif text-3xl text-white mb-1">Women</h3>
+                            <p class="text-gold-400 text-xs tracking-widest mb-2">52 Pieces</p>
+                            <p class="text-white/80 text-sm tracking-wider group-hover:text-gold-400 transition-colors">Elegant & Contemporary →</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 2 -->
+                <div class="group relative overflow-hidden cursor-pointer reveal hover-lift" onclick="filterByCategory('men')" style="transition-delay: 0.1s">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80"
+                            alt="Men's Collection" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-8">
+                        <div>
+                            <h3 class="font-serif text-3xl text-white mb-1">Men</h3>
+                            <p class="text-gold-400 text-xs tracking-widest mb-2">38 Pieces</p>
+                            <p class="text-white/80 text-sm tracking-wider group-hover:text-gold-400 transition-colors">Refined & Classic →</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Category 3 -->
+                <div class="group relative overflow-hidden cursor-pointer reveal hover-lift" onclick="filterByCategory('accessories')" style="transition-delay: 0.2s">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
+                            alt="Accessories" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-8">
+                        <div>
+                            <h3 class="font-serif text-3xl text-white mb-1">Accessories</h3>
+                            <p class="text-gold-400 text-xs tracking-widest mb-2">24 Pieces</p>
+                            <p class="text-white/80 text-sm tracking-wider group-hover:text-gold-400 transition-colors">Details Matter →</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- New Arrivals / Product Grid -->
+    <section id="new-arrivals" class="py-20 md:py-32 px-4 md:px-8 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 reveal">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <p class="text-gold-500 tracking-widest text-sm mb-3">JUST LANDED</p>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light">New Arrivals</h2>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-full text-sm tracking-wider hover:border-gold-500 hover:text-gold-500 transition-all" data-filter="all">ALL</button>
+                    <button onclick="filterProducts('women')" class="filter-btn px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-full text-sm tracking-wider hover:border-gold-500 hover:text-gold-500 transition-all" data-filter="women">WOMEN</button>
+                    <button onclick="filterProducts('men')" class="filter-btn px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-full text-sm tracking-wider hover:border-gold-500 hover:text-gold-500 transition-all" data-filter="men">MEN</button>
+                    <button onclick="filterProducts('accessories')" class="filter-btn px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-full text-sm tracking-wider hover:border-gold-500 hover:text-gold-500 transition-all" data-filter="accessories">ACCESSORIES</button>
+                </div>
+            </div>
+            <!-- Sort -->
+            <div class="flex justify-end mb-8 reveal">
+                <select id="sortSelect" onchange="sortProducts()" class="bg-transparent border border-gray-300 dark:border-gray-600 rounded-none px-4 py-2 text-sm focus:outline-none focus:border-gold-500 cursor-pointer">
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A-Z</option>
+                </select>
+            </div>
+            <!-- Product Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Products injected via JavaScript -->
+            </div>
+            <div class="text-center mt-16 reveal">
+                <button onclick="loadMore()" class="px-12 py-4 border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white font-medium tracking-wider hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300">
+                    LOAD MORE
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Parallax Section -->
+    <section class="parallax relative py-32 md:py-48" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&q=80');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center text-white px-4 reveal">
+            <p class="text-gold-400 tracking-[0.3em] text-sm mb-4">LIMITED EDITION</p>
+            <h2 class="font-serif text-4xl md:text-6xl font-light mb-6">The Artisan Collection</h2>
+            <p class="text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto opacity-90">
+                Hand-stitched by master craftsmen using techniques passed down through generations. Only 50 pieces worldwide.
+            </p>
+            <button onclick="showCollection()" class="bg-gold-500 hover:bg-gold-600 text-white px-10 py-4 font-medium tracking-wider transition-all hover:shadow-lg">
+                DISCOVER THE COLLECTION
+            </button>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 px-4 md:px-8 bg-luxe-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&q=80" 
+                            alt="Our Atelier" 
+                            class="w-full h-[600px] object-cover">
+                        <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-gold-500/20 -z-10"></div>
+                        <div class="absolute -top-6 -left-6 w-48 h-48 border-2 border-gold-500/30 -z-10"></div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <p class="text-gold-500 tracking-widest text-sm mb-3">OUR PHILOSOPHY</p>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light mb-6">Crafted with Intention</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        At LUXE, we believe that true luxury lies in the details. Every stitch, every fold, every fabric choice is deliberate. We partner with ateliers that have perfected their craft over decades, ensuring that each piece tells a story of excellence.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+                        Our commitment to sustainability means we source only the finest organic materials and employ ethical manufacturing practices. Fashion should not come at the cost of our planet.
+                    </p>
+                    <div class="grid grid-cols-3 gap-8 mb-8">
+                        <div class="text-center">
+                            <h4 class="font-serif text-3xl text-gold-500 mb-1">15+</h4>
+                            <p class="text-sm text-gray-500">Years Experience</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="font-serif text-3xl text-gold-500 mb-1">50k+</h4>
+                            <p class="text-sm text-gray-500">Happy Clients</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="font-serif text-3xl text-gold-500 mb-1">100%</h4>
+                            <p class="text-sm text-gray-500">Sustainable</p>
+                        </div>
+                    </div>
+                    <button class="text-gold-500 tracking-wider border-b border-gold-500 pb-1 hover:text-gold-600 transition-colors">
+                        READ OUR FULL STORY →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Form -->
+    <section id="contact-form" class="py-20 md:py-32 px-4 md:px-8 bg-white dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gold-500 tracking-widest text-sm mb-3">GET IN TOUCH</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-light mb-4">Contact Us</h2>
+                <div class="w-24 h-0.5 bg-gold-500 mx-auto"></div>
+            </div>
+            <form onsubmit="submitContactForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div>
+                    <label class="block text-sm tracking-widest mb-2 text-gray-600 dark:text-gray-300">FULL NAME</label>
+                    <input type="text" required placeholder="Your name"
+                        class="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-600 py-3 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm tracking-widest mb-2 text-gray-600 dark:text-gray-300">EMAIL ADDRESS</label>
+                    <input type="email" required placeholder="your@email.com"
+                        class="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-600 py-3 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm tracking-widest mb-2 text-gray-600 dark:text-gray-300">PHONE (OPTIONAL)</label>
+                    <input type="tel" placeholder="+91 00000 00000"
+                        class="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-600 py-3 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm tracking-widest mb-2 text-gray-600 dark:text-gray-300">SUBJECT</label>
+                    <select class="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-600 py-3 focus:outline-none focus:border-gold-500 transition-colors text-sm cursor-pointer">
+                        <option value="">Select a topic</option>
+                        <option>Order Enquiry</option>
+                        <option>Custom Order</option>
+                        <option>Returns & Exchanges</option>
+                        <option>General Question</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm tracking-widest mb-2 text-gray-600 dark:text-gray-300">MESSAGE</label>
+                    <textarea rows="4" required placeholder="How can we help you?"
+                        class="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-600 py-3 focus:outline-none focus:border-gold-500 transition-colors text-sm resize-none"></textarea>
+                </div>
+                <div class="md:col-span-2 text-center mt-4">
+                    <button type="submit"
+                        class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-16 py-4 font-medium tracking-wider hover:bg-gold-500 hover:text-white transition-all duration-300">
+                        SEND MESSAGE
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <!-- Newsletter -->
+    <section class="py-20 md:py-32 bg-gray-900 text-white px-4">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <p class="text-gold-400 tracking-widest text-sm mb-3">JOIN THE INNER CIRCLE</p>
+            <h2 class="font-serif text-3xl md:text-5xl font-light mb-6">Subscribe for Exclusive Access</h2>
+            <p class="text-gray-400 mb-10 max-w-xl mx-auto">
+                Be the first to know about new collections, private sales, and receive styling tips from our experts.
+            </p>
+            <form onsubmit="subscribeNewsletter(event)" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your email" required
+                    class="flex-1 bg-transparent border-b-2 border-gray-600 py-3 px-4 focus:outline-none focus:border-gold-500 transition-colors text-center sm:text-left">
+                <button type="submit" class="bg-gold-500 hover:bg-gold-600 text-white px-8 py-3 font-medium tracking-wider transition-all">
+                    SUBSCRIBE
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer id="contact" class="bg-white dark:bg-gray-800 pt-20 pb-10 px-4 md:px-8 border-t border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <h3 class="font-serif text-3xl font-semibold mb-6 gradient-text">LUXE</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        Redefining modern luxury through sustainable practices and timeless design.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gold-500 hover:text-white transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gold-500 hover:text-white transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gold-500 hover:text-white transition-all">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Shop -->
+                <div>
+                    <h4 class="font-medium text-lg mb-6">Shop</h4>
+                    <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Women</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Men</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Accessories</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Sale</a></li>
+                    </ul>
+                </div>
+                <!-- Help -->
+                <div>
+                    <h4 class="font-medium text-lg mb-6">Help</h4>
+                    <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-gold-500 transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-medium text-lg mb-6">Contact</h4>
+                    <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-gold-500"></i>
+                            <span>123 Avenue de la Mode<br>Paris, France 75001</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-gold-500"></i>
+                            <span>+33 1 23 45 67 89</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-gold-500"></i>
+                            <span>concierge@luxe.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    © 2024 LUXE. All rights reserved.
+                </p>
+                <div class="flex items-center space-x-6">
+                    <i class="fab fa-cc-visa text-2xl text-gray-400"></i>
+                    <i class="fab fa-cc-mastercard text-2xl text-gray-400"></i>
+                    <i class="fab fa-cc-amex text-2xl text-gray-400"></i>
+                    <i class="fab fa-cc-paypal text-2xl text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-gray-900 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-24 transition-transform duration-300 z-50 flex items-center space-x-3">
+        <i class="fas fa-check-circle text-gold-500 text-xl"></i>
+        <span id="toastMessage">Item added to cart</span>
+    </div>
+
+    <!-- ── RAZORPAY DEMO CHECKOUT MODAL ──────────────── -->
+    <div class="rzp-overlay" id="rzpOverlay" onclick="if(event.target===this)closeRzp()">
+        <div class="rzp-modal">
+            <button class="rzp-close" onclick="closeRzp()">✕</button>
+
+            <!-- Header -->
+            <div class="rzp-head">
+                <div class="rzp-head-top">
+                    <div class="rzp-logo">razor<span>pay</span></div>
+                    <div class="rzp-head-amount">
+                        <small>Amount Payable</small>
+                        <strong id="rzpAmount">$0</strong>
+                    </div>
+                </div>
+                <div class="rzp-head-email">customer@luxe.com &nbsp;|&nbsp; LUXE Boutique</div>
+            </div>
+
+            <!-- Body: sidebar + content -->
+            <div class="rzp-body" id="rzpBody">
+                <!-- Payment Method Sidebar -->
+                <div class="rzp-sidebar">
+                    <div class="rzp-method active" data-method="upi" onclick="switchRzpMethod('upi')">
+                        <i class="fas fa-mobile-alt"></i> UPI
+                    </div>
+                    <div class="rzp-method" data-method="card" onclick="switchRzpMethod('card')">
+                        <i class="fas fa-credit-card"></i> Card
+                    </div>
+                    <div class="rzp-method" data-method="netbanking" onclick="switchRzpMethod('netbanking')">
+                        <i class="fas fa-university"></i> Net Banking
+                    </div>
+                    <div class="rzp-method" data-method="wallet" onclick="switchRzpMethod('wallet')">
+                        <i class="fas fa-wallet"></i> Wallet
+                    </div>
+                </div>
+
+                <!-- Pane Content -->
+                <div class="rzp-content">
+                    <!-- UPI Pane -->
+                    <div class="rzp-pane active" id="rzp-pane-upi">
+                        <div class="rzp-pane-title">UPI Payment</div>
+                        <div class="rzp-field-label">Enter UPI ID</div>
+                        <input class="rzp-inp" type="text" placeholder="name@upi" value="customer@okaxis">
+                        <div class="rzp-hint">Your bank will send a payment request to this UPI ID</div>
+                        <button class="rzp-pay-btn" id="rzpPayBtn" onclick="rzpPay()">Pay Now</button>
+                        <div class="rzp-secure"><i class="fas fa-lock"></i> Secured by Razorpay</div>
+                    </div>
+
+                    <!-- Card Pane -->
+                    <div class="rzp-pane" id="rzp-pane-card">
+                        <div class="rzp-pane-title">Credit / Debit Card</div>
+                        <div class="rzp-field-label">Card Number</div>
+                        <input class="rzp-inp" type="text" placeholder="•••• •••• •••• ••••" value="4111 1111 1111 1111">
+                        <div class="rzp-inp-row">
+                            <div style="flex:1">
+                                <div class="rzp-field-label">Expiry</div>
+                                <input class="rzp-inp" type="text" placeholder="MM / YY" value="12 / 26">
+                            </div>
+                            <div style="flex:1">
+                                <div class="rzp-field-label">CVV</div>
+                                <input class="rzp-inp" type="password" placeholder="•••" value="123">
+                            </div>
+                        </div>
+                        <div class="rzp-field-label">Name on Card</div>
+                        <input class="rzp-inp" type="text" placeholder="Full name" value="Demo User">
+                        <button class="rzp-pay-btn" onclick="rzpPay()">Pay Securely</button>
+                        <div class="rzp-secure"><i class="fas fa-lock"></i> 256-bit SSL encrypted</div>
+                    </div>
+
+                    <!-- Net Banking Pane -->
+                    <div class="rzp-pane" id="rzp-pane-netbanking">
+                        <div class="rzp-pane-title">Select Your Bank</div>
+                        <div class="rzp-bank-grid">
+                            <div class="rzp-bank-btn" onclick="rzpPay()">SBI</div>
+                            <div class="rzp-bank-btn" onclick="rzpPay()">HDFC</div>
+                            <div class="rzp-bank-btn" onclick="rzpPay()">ICICI</div>
+                            <div class="rzp-bank-btn" onclick="rzpPay()">Axis</div>
+                            <div class="rzp-bank-btn" onclick="rzpPay()">Kotak</div>
+                            <div class="rzp-bank-btn" onclick="rzpPay()">PNB</div>
+                        </div>
+                        <div class="rzp-secure"><i class="fas fa-lock"></i> Secured by Razorpay</div>
+                    </div>
+
+                    <!-- Wallet Pane -->
+                    <div class="rzp-pane" id="rzp-pane-wallet">
+                        <div class="rzp-pane-title">Select Wallet</div>
+                        <div class="rzp-wallet-list">
+                            <div class="rzp-wallet-item" onclick="rzpPay()"><i class="fas fa-phone"></i> PhonePe</div>
+                            <div class="rzp-wallet-item" onclick="rzpPay()"><i class="fab fa-google-pay" style="color:#4285F4"></i> Google Pay</div>
+                            <div class="rzp-wallet-item" onclick="rzpPay()"><i class="fas fa-money-bill-wave"></i> Paytm</div>
+                            <div class="rzp-wallet-item" onclick="rzpPay()"><i class="fas fa-bolt"></i> Amazon Pay</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="rzp-success" id="rzpSuccess">
+                <div class="rzp-success-check">✓</div>
+                <div class="rzp-success-title">Payment Successful!</div>
+                <div class="rzp-success-sub">Your order has been confirmed. A receipt has been sent to your email.</div>
+                <div class="rzp-success-id" id="rzpOrderId">Order ID: LUXE…</div>
+                <button class="rzp-done-btn" onclick="closeRzp()">Done</button>
+            </div>
+        </div>
+    </div>
+    <!-- ── END RAZORPAY DEMO ──────────────────────────── -->
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
